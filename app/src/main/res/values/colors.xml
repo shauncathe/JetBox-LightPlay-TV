@@ -42,6 +42,7 @@
 
     <!-- JetFit-inspired TV palette: dark surfaces, mint focus, MiSans typography. -->
     <color name="tv_background">#191C1B</color>
+    <color name="tv_surface_lowest">#0B0F0E</color>
     <color name="tv_surface">#111413</color>
     <color name="tv_surface_container">#1D201F</color>
     <color name="tv_surface_high">#272B29</color>
@@ -54,15 +55,15 @@
     <color name="tv_scrim">#B3000000</color>
 
     <!-- Unified dialog palette. Change these to update dialog surfaces globally. -->
-    <color name="dialog_panel_bg">#D91D202A</color>
-    <color name="dialog_panel_stroke">#33FFFFFF</color>
-    <color name="dialog_control_bg">#80353744</color>
-    <color name="dialog_control_bg_focused">#CC344C43</color>
-    <color name="dialog_control_stroke">#22FFFFFF</color>
-    <color name="dialog_control_stroke_focused">#0078D7B6</color>
-    <color name="dialog_input_bg">#66353744</color>
-    <color name="dialog_text_primary">#FFFFFFFF</color>
-    <color name="dialog_text_hint">#80FFFFFF</color>
+    <color name="dialog_panel_bg">#F2111413</color>
+    <color name="dialog_panel_stroke">#3378D7B6</color>
+    <color name="dialog_control_bg">#FF1D201F</color>
+    <color name="dialog_control_bg_focused">#FF344C43</color>
+    <color name="dialog_control_stroke">#33899A91</color>
+    <color name="dialog_control_stroke_focused">#6678D7B6</color>
+    <color name="dialog_input_bg">#FF272B29</color>
+    <color name="dialog_text_primary">#FFE1E3E0</color>
+    <color name="dialog_text_hint">#80BFC9C3</color>
 
 
 

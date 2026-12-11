@@ -51,10 +51,12 @@
     <dimen name="vs_35">35mm</dimen>
     <dimen name="vs_36">36mm</dimen>
     <dimen name="vs_40">40mm</dimen>
+    <dimen name="vs_42">42mm</dimen>
     <dimen name="vs_44">44mm</dimen>
     <dimen name="vs_45">45mm</dimen>
     <dimen name="vs_48">48mm</dimen>
     <dimen name="vs_50">50mm</dimen>
+    <dimen name="vs_54">54mm</dimen>
     <dimen name="vs_60">60mm</dimen>
     <dimen name="vs_70">70mm</dimen>
     <dimen name="vs_76">76mm</dimen>
@@ -84,6 +86,7 @@
     <dimen name="vs_272">272mm</dimen>
     <dimen name="vs_280">280mm</dimen>
     <dimen name="vs_300">300mm</dimen>
+    <dimen name="vs_310">310mm</dimen>
     <dimen name="vs_320">320mm</dimen>
     <dimen name="vs_340">340mm</dimen>
     <dimen name="vs_360">360mm</dimen>
@@ -95,6 +98,7 @@
     <dimen name="vs_470">470mm</dimen>
     <dimen name="vs_480">480mm</dimen>
     <dimen name="vs_520">540mm</dimen>
+    <dimen name="vs_580">580mm</dimen>
     <dimen name="vs_600">600mm</dimen>
     <dimen name="vs_610">610mm</dimen>
     <dimen name="vs_640">640mm</dimen>

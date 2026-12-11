@@ -10,7 +10,9 @@ import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.os.Handler;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -103,6 +105,26 @@ public class ModelSettingFragment extends BaseLazyFragment {
     private boolean selectLocalLive;
     private TextView tvDanmuOpenText;
     private TextView tvDanmuApiText;
+    private LinearLayout settingsContent;
+    private ScrollView settingsScroll;
+    private TextView settingsDetailTitle;
+    private TextView settingsDetailSubtitle;
+    private int activeSettingsCategory;
+    private boolean debugSettingAvailable;
+    private final int[][] settingsCategoryChildren = new int[][]{
+            {1, 2, 3},
+            {4, 5},
+            {6, 7, 8, 9, 10},
+            {11, 12, 13, 14, 0}
+    };
+    private final int[] settingsCategoryHeaders = new int[]{1, 4, 6, 11};
+    private final String[] settingsCategoryTitles = new String[]{"来源与入口", "首页浏览", "播放与兼容", "画面与维护"};
+    private final String[] settingsCategorySubtitles = new String[]{
+            "设置内容来源和打开应用时的默认内容",
+            "调整推荐内容、搜索方式和首页排布",
+            "选择播放器、解码方式和网络选项",
+            "管理壁纸、显示方式及本机数据"
+    };
 
     public static ModelSettingFragment newInstance() {
         return new ModelSettingFragment().setArguments();
@@ -691,7 +713,10 @@ public class ModelSettingFragment extends BaseLazyFragment {
         SettingActivity.callback = new SettingActivity.DevModeCallback() {
             @Override
             public void onChange() {
-                findViewById(R.id.llDebug).setVisibility(View.VISIBLE);
+                debugSettingAvailable = true;
+                if (activeSettingsCategory == 3) {
+                    findViewById(R.id.llDebug).setVisibility(View.VISIBLE);
+                }
             }
         };
 
@@ -820,6 +845,109 @@ public class ModelSettingFragment extends BaseLazyFragment {
 
         findViewById(R.id.llIjkCachePlay).setOnClickListener((view -> onClickIjkCachePlay(view)));
         findViewById(R.id.llClearCache).setOnClickListener((view -> onClickClearCache(view)));
+        initSettingsNavigation();
+    }
+
+    private void initSettingsNavigation() {
+        settingsContent = findViewById(R.id.settingsContent);
+        settingsScroll = findViewById(R.id.settingsScroll);
+        settingsDetailTitle = findViewById(R.id.settingsDetailTitle);
+        settingsDetailSubtitle = findViewById(R.id.settingsDetailSubtitle);
+        stackSettingRowsForSplitPanel();
+        int[] navIds = new int[]{R.id.settingsCatSource, R.id.settingsCatBrowse, R.id.settingsCatPlayback, R.id.settingsCatDisplay};
+        for (int i = 0; i < navIds.length; i++) {
+            final int category = i;
+            View nav = findViewById(navIds[i]);
+            nav.setOnFocusChangeListener((view, hasFocus) -> {
+                if (hasFocus) selectSettingsCategory(category);
+            });
+            nav.setOnClickListener(view -> {
+                selectSettingsCategory(category);
+                focusFirstSettingInCategory();
+            });
+        }
+        findViewById(R.id.settingsBack).setOnClickListener(view -> {
+            if (mActivity != null) mActivity.onBackPressed();
+        });
+        selectSettingsCategory(0);
+        findViewById(R.id.settingsCatSource).requestFocus();
+    }
+
+    private void stackSettingRowsForSplitPanel() {
+        int[] rowGroupIndices = new int[]{2, 3, 5, 7, 8, 9, 10, 12, 14};
+        int rowHeight = getResources().getDimensionPixelSize(R.dimen.vs_60);
+        int rowGap = getResources().getDimensionPixelSize(R.dimen.vs_8);
+        for (int groupIndex : rowGroupIndices) {
+            if (groupIndex >= settingsContent.getChildCount()) continue;
+            View groupView = settingsContent.getChildAt(groupIndex);
+            if (!(groupView instanceof LinearLayout)) continue;
+            LinearLayout group = (LinearLayout) groupView;
+            group.setOrientation(LinearLayout.VERTICAL);
+            ViewGroup.LayoutParams groupParams = group.getLayoutParams();
+            if (groupParams instanceof LinearLayout.LayoutParams) {
+                ((LinearLayout.LayoutParams) groupParams).height = ViewGroup.LayoutParams.WRAP_CONTENT;
+                group.setLayoutParams(groupParams);
+            }
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View row = group.getChildAt(i);
+                ViewGroup.LayoutParams rowParams = row.getLayoutParams();
+                if (rowParams instanceof LinearLayout.LayoutParams) {
+                    LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) rowParams;
+                    params.width = ViewGroup.LayoutParams.MATCH_PARENT;
+                    params.height = rowHeight;
+                    params.weight = 0;
+                    params.leftMargin = 0;
+                    params.rightMargin = 0;
+                    params.setMarginStart(0);
+                    params.setMarginEnd(0);
+                    params.topMargin = i == 0 ? 0 : rowGap;
+                    params.bottomMargin = 0;
+                    row.setLayoutParams(params);
+                }
+            }
+        }
+    }
+
+    private void selectSettingsCategory(int category) {
+        if (settingsContent == null || category < 0 || category >= settingsCategoryChildren.length) return;
+        activeSettingsCategory = category;
+        settingsDetailTitle.setText(settingsCategoryTitles[category]);
+        settingsDetailSubtitle.setText(settingsCategorySubtitles[category]);
+        for (int i = 0; i < settingsContent.getChildCount(); i++) {
+            settingsContent.getChildAt(i).setVisibility(View.GONE);
+        }
+        for (int childIndex : settingsCategoryChildren[category]) {
+            if (isSettingsCategoryHeader(childIndex)) continue;
+            if (childIndex == 0 && !debugSettingAvailable) continue;
+            if (childIndex >= 0 && childIndex < settingsContent.getChildCount()) {
+                settingsContent.getChildAt(childIndex).setVisibility(View.VISIBLE);
+            }
+        }
+        int[] navIds = new int[]{R.id.settingsCatSource, R.id.settingsCatBrowse, R.id.settingsCatPlayback, R.id.settingsCatDisplay};
+        for (int i = 0; i < navIds.length; i++) {
+            TextView nav = findViewById(navIds[i]);
+            boolean selected = i == category;
+            nav.setBackgroundResource(selected ? R.drawable.bg_settings_category_selected : R.drawable.bg_settings_category);
+            nav.setTextColor(getResources().getColor(selected ? R.color.tv_focus_text : R.color.tv_on_surface));
+        }
+        if (settingsScroll != null) settingsScroll.scrollTo(0, 0);
+    }
+
+    private boolean isSettingsCategoryHeader(int index) {
+        for (int header : settingsCategoryHeaders) if (header == index) return true;
+        return false;
+    }
+
+    private void focusFirstSettingInCategory() {
+        if (settingsContent == null) return;
+        ArrayList<View> focusables = new ArrayList<>();
+        settingsContent.addFocusables(focusables, View.FOCUS_FORWARD, View.FOCUSABLES_ALL);
+        for (View focusable : focusables) {
+            if (focusable.getVisibility() == View.VISIBLE && focusable.isFocusable()) {
+                focusable.requestFocus();
+                return;
+            }
+        }
     }
 
     private void restartAppAfterConfigChanged() {

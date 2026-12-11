@@ -1,7 +1,6 @@
 package com.github.tvbox.osc.ui.adapter;
 
 import android.annotation.SuppressLint;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -85,10 +84,10 @@ public class SelectDialogAdapter<T> extends ListAdapter<T, SelectDialogAdapter.S
         String name = dialogInterface.getDisplay(value);
         TextView view = holder.itemView.findViewById(R.id.tvName);
         if (position == select) {
-            view.setTextColor(0xff02f8e1);
+            view.setTextColor(holder.itemView.getResources().getColor(R.color.tv_accent));
             view .setTypeface(Typeface.defaultFromStyle(Typeface.BOLD));
         }else {
-            view.setTextColor(Color.WHITE);
+            view.setTextColor(holder.itemView.getResources().getColor(R.color.dialog_text_primary));
             view .setTypeface(Typeface.defaultFromStyle(Typeface.NORMAL));
         }
         view.setText(name);
