@@ -1,0 +1,32 @@
+# Local Android Studio and Gradle state
+.gradle/
+**/build/
+local.properties
+.idea/
+.DS_Store
+
+# Generated Android packages and intermediates
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+output-metadata.json
+proguardMapping.txt
+
+# Signing material and local secrets
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+.env
+.env.*
+secrets/
+
+# Temporary files
+*.log
+*.hprof
+.temp/
+.externalNativeBuild/
+.cxx/
