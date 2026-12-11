@@ -30,3 +30,13 @@ secrets/
 .temp/
 .externalNativeBuild/
 .cxx/
+
+# Restored from the compressed copies committed for large vendor assets.
+app/src/main/res/font/misans_regular.ttf
+player/src/main/jniLibs/**/*.so
+app/libs/commons-lang3-3.12.0.jar
+app/libs/xwalk_shared_library-23.53.589.4.aar
+app/src/main/assets/ua.db
+app/src/main/java/com/github/tvbox/osc/util/UA.java
+app/src/main/assets/js/lib/cat.js
+app/src/main/assets/js/lib/cheerio.min.js

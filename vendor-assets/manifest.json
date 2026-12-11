@@ -1,0 +1,274 @@
+[
+  {
+    "path": "app/libs/commons-lang3-3.12.0.jar",
+    "chunks": [
+      "c3086c80d969-0000.bin",
+      "c3086c80d969-0001.bin",
+      "c3086c80d969-0002.bin"
+    ],
+    "sha256": "d919d904486c037f8d193412da0c92e22a9fa24230b9d67a57855c5c31c7e94e",
+    "size": 587402,
+    "encoding": "gzip"
+  },
+  {
+    "path": "app/libs/xwalk_shared_library-23.53.589.4.aar",
+    "chunks": [
+      "fab69bf064fa-0000.bin",
+      "fab69bf064fa-0001.bin",
+      "fab69bf064fa-0002.bin",
+      "fab69bf064fa-0003.bin"
+    ],
+    "sha256": "8dcddfced2f3ac1c6c86af414adea054f334f75bf7d9ee5d858f4f2d9f26c2d2",
+    "size": 945320,
+    "encoding": "gzip"
+  },
+  {
+    "path": "app/src/main/assets/js/lib/cat.js",
+    "chunks": [
+      "8e6645a402d8-0000.bin"
+    ],
+    "sha256": "49bcc6c6ade5fcbfce98875f51bafc010ebb015f7e8db2a9fc2e22a4575ac046",
+    "size": 486451,
+    "encoding": "gzip"
+  },
+  {
+    "path": "app/src/main/assets/js/lib/cheerio.min.js",
+    "chunks": [
+      "83e938a50de0-0000.bin"
+    ],
+    "sha256": "10cf39856c496ed2c681c00b6a245b2306a119041591c35d1e31b6bf0a9e6901",
+    "size": 356592,
+    "encoding": "gzip"
+  },
+  {
+    "path": "app/src/main/assets/ua.db",
+    "chunks": [
+      "65a4155347f6-0000.bin"
+    ],
+    "sha256": "bc51ea507b2ee280a22edddba1bbf13069f4a103ae4e6d34a2fb146af8dee8f5",
+    "size": 672844,
+    "encoding": "gzip"
+  },
+  {
+    "path": "app/src/main/java/com/github/tvbox/osc/util/UA.java",
+    "chunks": [
+      "ad7373dae6fa-0000.bin"
+    ],
+    "sha256": "dbfdb1d8892522a3aabcc517e33424796efb32b944d623f7eaaad8f43645810d",
+    "size": 728122,
+    "encoding": "gzip"
+  },
+  {
+    "path": "app/src/main/res/font/misans_regular.ttf",
+    "chunks": [
+      "b5c09b1ce3a3-0000.bin",
+      "b5c09b1ce3a3-0001.bin",
+      "b5c09b1ce3a3-0002.bin",
+      "b5c09b1ce3a3-0003.bin",
+      "b5c09b1ce3a3-0004.bin",
+      "b5c09b1ce3a3-0005.bin",
+      "b5c09b1ce3a3-0006.bin",
+      "b5c09b1ce3a3-0007.bin",
+      "b5c09b1ce3a3-0008.bin",
+      "b5c09b1ce3a3-0009.bin",
+      "b5c09b1ce3a3-0010.bin",
+      "b5c09b1ce3a3-0011.bin",
+      "b5c09b1ce3a3-0012.bin",
+      "b5c09b1ce3a3-0013.bin",
+      "b5c09b1ce3a3-0014.bin",
+      "b5c09b1ce3a3-0015.bin",
+      "b5c09b1ce3a3-0016.bin",
+      "b5c09b1ce3a3-0017.bin",
+      "b5c09b1ce3a3-0018.bin",
+      "b5c09b1ce3a3-0019.bin",
+      "b5c09b1ce3a3-0020.bin",
+      "b5c09b1ce3a3-0021.bin",
+      "b5c09b1ce3a3-0022.bin"
+    ],
+    "sha256": "7172aa1b5c703780ee12df3fe4c50481dde01f3b125a045a398000a88d032ae5",
+    "size": 7924400,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/arm64-v8a/libijkffmpeg.so",
+    "chunks": [
+      "0973a4f36af4-0000.bin",
+      "0973a4f36af4-0001.bin",
+      "0973a4f36af4-0002.bin",
+      "0973a4f36af4-0003.bin",
+      "0973a4f36af4-0004.bin",
+      "0973a4f36af4-0005.bin",
+      "0973a4f36af4-0006.bin",
+      "0973a4f36af4-0007.bin",
+      "0973a4f36af4-0008.bin",
+      "0973a4f36af4-0009.bin",
+      "0973a4f36af4-0010.bin",
+      "0973a4f36af4-0011.bin",
+      "0973a4f36af4-0012.bin",
+      "0973a4f36af4-0013.bin",
+      "0973a4f36af4-0014.bin",
+      "0973a4f36af4-0015.bin",
+      "0973a4f36af4-0016.bin",
+      "0973a4f36af4-0017.bin",
+      "0973a4f36af4-0018.bin",
+      "0973a4f36af4-0019.bin",
+      "0973a4f36af4-0020.bin",
+      "0973a4f36af4-0021.bin",
+      "0973a4f36af4-0022.bin",
+      "0973a4f36af4-0023.bin",
+      "0973a4f36af4-0024.bin"
+    ],
+    "sha256": "08d6214494a350518508653cce9b1fbe91f8044247774ed4c5c275ce2502d871",
+    "size": 12585416,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/arm64-v8a/libijksdl.so",
+    "chunks": [
+      "28d5702fd564-0000.bin"
+    ],
+    "sha256": "63da55470f5974e04be5cb3c2b4d96828c8f8b271bd868c98932676d0f35295e",
+    "size": 481352,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/arm64-v8a/libp2p.so",
+    "chunks": [
+      "caf856f2cd6f-0000.bin",
+      "caf856f2cd6f-0001.bin",
+      "caf856f2cd6f-0002.bin",
+      "caf856f2cd6f-0003.bin",
+      "caf856f2cd6f-0004.bin",
+      "caf856f2cd6f-0005.bin",
+      "caf856f2cd6f-0006.bin"
+    ],
+    "sha256": "e186f1a81531e21fd05157174afc66624fd530f27dcf4dcf3281ba1c379c10f8",
+    "size": 5288528,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/arm64-v8a/libplayer.so",
+    "chunks": [
+      "7f15d7609f78-0000.bin"
+    ],
+    "sha256": "b9b6b297e25a77a52b95f11c5b12383b27cd965f54d4604aae4d31746a3f35fe",
+    "size": 422536,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/arm64-v8a/libxl_stat.so",
+    "chunks": [
+      "8b02ccbd28dc-0000.bin",
+      "8b02ccbd28dc-0001.bin"
+    ],
+    "sha256": "a962c80fcd30469255a6ba3ad6470f79b3681db99d353df507e8e62f6ea394bd",
+    "size": 837976,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/arm64-v8a/libxl_thunder_sdk.so",
+    "chunks": [
+      "d23fe4c6ffe8-0000.bin",
+      "d23fe4c6ffe8-0001.bin",
+      "d23fe4c6ffe8-0002.bin",
+      "d23fe4c6ffe8-0003.bin",
+      "d23fe4c6ffe8-0004.bin",
+      "d23fe4c6ffe8-0005.bin",
+      "d23fe4c6ffe8-0006.bin",
+      "d23fe4c6ffe8-0007.bin",
+      "d23fe4c6ffe8-0008.bin"
+    ],
+    "sha256": "52232f48e6511c1a3bc1c23929f87401553419ad5a7864d2d47db04d26834b55",
+    "size": 5607344,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/armeabi-v7a/libijkffmpeg.so",
+    "chunks": [
+      "8c1f144ff4b3-0000.bin",
+      "8c1f144ff4b3-0001.bin",
+      "8c1f144ff4b3-0002.bin",
+      "8c1f144ff4b3-0003.bin",
+      "8c1f144ff4b3-0004.bin",
+      "8c1f144ff4b3-0005.bin",
+      "8c1f144ff4b3-0006.bin",
+      "8c1f144ff4b3-0007.bin",
+      "8c1f144ff4b3-0008.bin",
+      "8c1f144ff4b3-0009.bin",
+      "8c1f144ff4b3-0010.bin",
+      "8c1f144ff4b3-0011.bin",
+      "8c1f144ff4b3-0012.bin",
+      "8c1f144ff4b3-0013.bin",
+      "8c1f144ff4b3-0014.bin",
+      "8c1f144ff4b3-0015.bin",
+      "8c1f144ff4b3-0016.bin",
+      "8c1f144ff4b3-0017.bin",
+      "8c1f144ff4b3-0018.bin",
+      "8c1f144ff4b3-0019.bin",
+      "8c1f144ff4b3-0020.bin",
+      "8c1f144ff4b3-0021.bin",
+      "8c1f144ff4b3-0022.bin",
+      "8c1f144ff4b3-0023.bin"
+    ],
+    "sha256": "668e5916dbf2a5880f5604c3a8b30783021b4d37adeaf67b95a38804ac13deab",
+    "size": 10268936,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/armeabi-v7a/libijksdl.so",
+    "chunks": [
+      "300e672a727d-0000.bin"
+    ],
+    "sha256": "5f1d89e853f26aa91aa7d51616b423fac204fe5082099ca4bddde8b6a28a46eb",
+    "size": 218836,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/armeabi-v7a/libp2p.so",
+    "chunks": [
+      "7338e368f3f8-0000.bin",
+      "7338e368f3f8-0001.bin",
+      "7338e368f3f8-0002.bin",
+      "7338e368f3f8-0003.bin",
+      "7338e368f3f8-0004.bin",
+      "7338e368f3f8-0005.bin"
+    ],
+    "sha256": "20aa5065d21d6e26dcbd1690bbe40e789daf7b7224208cf61644ef52f9e739e6",
+    "size": 3800812,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/armeabi-v7a/libplayer.so",
+    "chunks": [
+      "bcff34215a96-0000.bin"
+    ],
+    "sha256": "8295f39c76a04aed458dfc32147e6754d143a3702af96763b89837c747283c22",
+    "size": 297960,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/armeabi-v7a/libxl_stat.so",
+    "chunks": [
+      "498a2413e023-0000.bin"
+    ],
+    "sha256": "52093068e0ed5651d8565fb2f560de35d72cf73071319cf0d411be55b6983eba",
+    "size": 501528,
+    "encoding": "gzip"
+  },
+  {
+    "path": "player/src/main/jniLibs/armeabi-v7a/libxl_thunder_sdk.so",
+    "chunks": [
+      "b1c807d568c5-0000.bin",
+      "b1c807d568c5-0001.bin",
+      "b1c807d568c5-0002.bin",
+      "b1c807d568c5-0003.bin",
+      "b1c807d568c5-0004.bin",
+      "b1c807d568c5-0005.bin",
+      "b1c807d568c5-0006.bin",
+      "b1c807d568c5-0007.bin"
+    ],
+    "sha256": "2c202ae36003c2ceaba85bba6560d98f6a56c1559c50cc72d6e3499f9495294a",
+    "size": 3680664,
+    "encoding": "gzip"
+  }
+]

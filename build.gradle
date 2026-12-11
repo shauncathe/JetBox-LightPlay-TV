@@ -1,0 +1,77 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+import groovy.json.JsonSlurper
+import java.io.ByteArrayInputStream
+import java.util.zip.GZIPInputStream
+buildscript {
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+        maven { url "https://jitpack.io" }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url "https://maven.aliyun.com/repository/releases" }
+        maven { url "https://storage.googleapis.com/r8-releases/raw" }
+        maven {
+            url "http://4thline.org/m2"
+            allowInsecureProtocol = true
+        }
+        maven { url "https://chaquo.com/maven" }
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:7.2.2'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+        classpath "com.chaquo.python:gradle:12.0.1"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url "http://4thline.org/m2"
+            allowInsecureProtocol = true
+        }
+        maven { url "https://jitpack.io" }
+        maven { url "https://maven.aliyun.com/repository/public" }
+        maven { url "https://maven.aliyun.com/repository/releases" }
+        gradlePluginPortal()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+def vendorManifestFile = file("$rootDir/vendor-assets/manifest.json")
+def vendorManifest = new JsonSlurper().parse(vendorManifestFile)
+def vendorChunks = fileTree("$rootDir/vendor-assets/chunks") { include '*.bin' }
+
+tasks.register('restoreCompressedVendorAssets') {
+    inputs.file(vendorManifestFile)
+    inputs.files(vendorChunks)
+    outputs.files(vendorManifest.collect { entry -> new File(rootDir, entry.path) })
+    doLast {
+        new JsonSlurper().parse(vendorManifestFile).each { entry ->
+            def compressed = new ByteArrayOutputStream()
+            entry.chunks.each { chunk ->
+                compressed.write(file("$rootDir/vendor-assets/chunks/$chunk").bytes)
+            }
+            def restored = new File(rootDir, entry.path)
+            restored.parentFile.mkdirs()
+            new GZIPInputStream(new ByteArrayInputStream(compressed.toByteArray())).withCloseable { source ->
+                restored.withOutputStream { target -> source.transferTo(target) }
+            }
+        }
+    }
+}
+
+subprojects {
+    tasks.configureEach {
+        if (name == 'preBuild') {
+            dependsOn rootProject.tasks.named('restoreCompressedVendorAssets')
+        }
+    }
+}

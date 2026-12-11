@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_home_action_item"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:paddingTop="@dimen/vs_5"
+    android:paddingBottom="@dimen/vs_4">
+
+    <ImageView
+        android:id="@+id/homeActionIcon"
+        android:layout_width="@dimen/vs_24"
+        android:layout_height="@dimen/vs_24"
+        android:layout_marginBottom="@dimen/vs_3"
+        android:contentDescription="@null"
+        android:tint="@color/home_action_tint" />
+
+    <TextView
+        android:id="@+id/homeActionLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:focusable="false"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/home_action_tint"
+        android:textSize="@dimen/ts_16" />
+</LinearLayout>

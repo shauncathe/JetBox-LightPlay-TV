@@ -54,6 +54,8 @@ JetBox 轻映是基于 [TVBoxOSC](https://github.com/q215613905/TVBoxOS) 改造�
 
 Java 版构建同时包含 `armeabi-v7a` 与 `arm64-v8a`，最低 Android 版本为 Android 4.4（API 19）。构建产物位于 `app/build/outputs/apk/java/debug/`。
 
+为了减小仓库体积，MiSans 字体和播放器原生库压缩保存在 `vendor-assets/`；Gradle 构建开始时会自动还原这些资源，无需手动操作。
+
 首次构建需要从 Gradle 配置的仓库下载依赖。若要签名发布版本，请使用自己的签名密钥，并妥善保管密钥与密码；本仓库不包含发布签名材料。
 
 ## 来源与许可
