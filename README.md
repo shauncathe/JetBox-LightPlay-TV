@@ -48,6 +48,12 @@ JetBox 轻映是基于 [TVBoxOSC](https://github.com/q215613905/TVBoxOS) 改造�
 
 需要 JDK 11、Android SDK Platform 33，以及可用的 Android SDK 构建工具。项目使用 Gradle Wrapper：
 
+首次构建前复制 SDK 路径模板，并把 `sdk.dir` 改为本机 Android SDK 目录：
+
+```bash
+cp local.properties.example local.properties
+```
+
 ```bash
 ./gradlew assembleJavaDebug
 ```
