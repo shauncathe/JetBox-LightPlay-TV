@@ -6,8 +6,8 @@ android {
     defaultConfig {
         applicationId 'com.github.tvbox.osc.fonttest'
         targetSdkVersion 28
-        versionCode 2
-        versionName '20261111-1518-tvdesign'
+        versionCode 3
+        versionName '20261211-settings'
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {
