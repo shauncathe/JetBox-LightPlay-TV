@@ -6,8 +6,8 @@ android {
     defaultConfig {
         applicationId 'com.github.tvbox.osc.fonttest'
         targetSdkVersion 28
-        versionCode 6
-        versionName '20261212-jetbox-gitee-update'
+        versionCode 7
+        versionName '20261213-jetbox-centered-startup-loading'
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {

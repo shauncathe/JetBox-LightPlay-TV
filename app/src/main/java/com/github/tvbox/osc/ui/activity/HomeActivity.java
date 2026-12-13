@@ -317,7 +317,7 @@ public class HomeActivity extends BaseActivity {
                 return true;
             }
         });
-        setLoadSir(this.contentLayout);
+        setLoadSir(findViewById(R.id.homeRoot));
         //mHandler.postDelayed(mFindFocus, 500);
     }
 
