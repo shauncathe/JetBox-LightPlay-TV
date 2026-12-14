@@ -6,8 +6,8 @@ android {
     defaultConfig {
         applicationId 'com.github.tvbox.osc.fonttest'
         targetSdkVersion 28
-        versionCode 7
-        versionName '20261213-jetbox-centered-startup-loading'
+        versionCode 8
+        versionName '20261214-clip-vod-grid-overflow'
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {
